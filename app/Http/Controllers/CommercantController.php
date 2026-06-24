@@ -11,7 +11,6 @@ use App\Notifications\CommandeAnnulee;
 
 class CommercantController extends Controller
 {
-    // Dashboard
     public function dashboard()
     {
         $user = Auth::user();
@@ -25,21 +24,19 @@ class CommercantController extends Controller
         $retournees = Commande::where('commercant_id', $id)->where('statut', 'retournee')->count();
         $en_cours   = Commande::where('commercant_id', $id)->whereIn('statut', ['affectee','ramassee','en_cours'])->count();
 
-        // Dernières commandes
         $dernieres = Commande::where('commercant_id', $id)
             ->with('ville')
             ->latest()
             ->limit(5)
             ->get();
 
-        // Données graphe 12 derniers mois
         $mois = collect(range(11, 0))->map(function($i) use ($id) {
             $date = now()->subMonths($i);
             return [
-                'label'     => $date->locale('fr')->isoFormat('MMM'),
-                'livrees'   => Commande::where('commercant_id', $id)->where('statut', 'livree')->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
-                'en_cours'  => Commande::where('commercant_id', $id)->whereIn('statut', ['affectee','ramassee','en_cours'])->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
-                'retournees'=> Commande::where('commercant_id', $id)->where('statut', 'retournee')->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
+                'label'      => $date->locale('fr')->isoFormat('MMM'),
+                'livrees'    => Commande::where('commercant_id', $id)->where('statut', 'livree')->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
+                'en_cours'   => Commande::where('commercant_id', $id)->whereIn('statut', ['affectee','ramassee','en_cours'])->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
+                'retournees' => Commande::where('commercant_id', $id)->where('statut', 'retournee')->whereYear('created_at', $date->year)->whereMonth('created_at', $date->month)->count(),
             ];
         });
 
@@ -50,7 +47,6 @@ class CommercantController extends Controller
         ));
     }
 
-    // Liste des commandes
     public function index()
     {
         $commandes = Commande::where('commercant_id', Auth::id())
@@ -60,13 +56,11 @@ class CommercantController extends Controller
         return view('commercant.commandes.index', compact('commandes'));
     }
 
-    // Formulaire création
     public function create()
     {
         $villes   = Ville::all();
         $produits = \App\Models\Produit::where('commercant_id', auth()->id())
             ->where('actif', 1)
-            ->whereNull('commande_id')
             ->with('variantes')
             ->get(['id', 'nom', 'prix', 'stock']);
         $blacklist = \App\Models\Blacklist::where('commercant_id', auth()->id())
@@ -75,7 +69,6 @@ class CommercantController extends Controller
         return view('commercant.commandes.create', compact('villes', 'produits', 'blacklist'));
     }
 
-    // Enregistrer commande
     public function store(Request $request)
     {
         $request->validate([
@@ -111,30 +104,25 @@ class CommercantController extends Controller
                 if (!empty($produit['produit_id'])) {
                     $quantite = $produit['quantite'] ?? 1;
 
-                    // Décrémenter le stock de la variante
                     if (!empty($produit['variante_id'])) {
                         $variante = \App\Models\ProduitVariante::find($produit['variante_id']);
                         if ($variante) {
                             $variante->decrement('stock', $quantite);
-                            // Mettre à jour stock total du produit
                             $variante->produit->update([
                                 'stock' => $variante->produit->variantes()->sum('stock')
                             ]);
                         }
                     } else {
-                        // Décrémenter stock global
                         $produitModel = \App\Models\Produit::find($produit['produit_id']);
                         if ($produitModel) {
                             $produitModel->decrement('stock', $quantite);
                         }
                     }
 
-                    // Lier le produit à la commande
-                    $commande->produits()->create([
-                        'commercant_id' => Auth::id(),
-                        'nom'           => $produit['produit_id'],
-                        'quantite'      => $quantite,
-                    ]);
+                    $produitModel = \App\Models\Produit::find($produit['produit_id']);
+                    if ($produitModel) {
+                        $produitModel->update(['commande_id' => $commande->id]);
+                    }
                 }
             }
         }
@@ -142,7 +130,6 @@ class CommercantController extends Controller
         return redirect('/commercant/commandes')->with('success', 'Commande créée avec succès !');
     }
 
-    // Formulaire modification
     public function edit($id)
     {
         $commande = Commande::where('commercant_id', Auth::id())->findOrFail($id);
@@ -150,7 +137,6 @@ class CommercantController extends Controller
         return view('commercant.commandes.edit', compact('commande', 'villes'));
     }
 
-    // Enregistrer modification
     public function update(Request $request, $id)
     {
         $commande = Commande::where('commercant_id', Auth::id())->findOrFail($id);
@@ -176,7 +162,6 @@ class CommercantController extends Controller
         return redirect('/commercant/commandes')->with('success', 'Commande modifiée avec succès !');
     }
 
-    // Annuler commande
     public function annuler($id)
     {
         $commande = Commande::where('commercant_id', Auth::id())->findOrFail($id);
@@ -187,10 +172,8 @@ class CommercantController extends Controller
 
         $commande->update(['statut' => 'annulee']);
 
-        // Notifier le commerçant lui-même
         Auth::user()->notify(new StatutCommandeChange($commande, 'annulee'));
 
-        // Notifier le livreur si la commande lui était affectée
         if ($commande->livreur) {
             $commande->livreur->notify(new CommandeAnnulee($commande));
         }
@@ -198,7 +181,6 @@ class CommercantController extends Controller
         return redirect('/commercant/commandes')->with('success', 'Commande annulée.');
     }
 
-    // Supprimer commande
     public function supprimer($id)
     {
         $commande = Commande::where('commercant_id', Auth::id())->findOrFail($id);
@@ -207,13 +189,14 @@ class CommercantController extends Controller
             return redirect('/commercant/commandes')->with('error', 'Impossible de supprimer cette commande.');
         }
 
-        $commande->produits()->delete();
+        \App\Models\Produit::where('commande_id', $commande->id)->update(['commande_id' => null]);
+        \App\Models\Ramassage::where('commande_id', $commande->id)->delete();
+
         $commande->delete();
 
         return redirect('/commercant/commandes')->with('success', 'Commande supprimée avec succès !');
     }
 
-    // Suivi commande
     public function suivi($id)
     {
         $commande = Commande::where('commercant_id', Auth::id())
@@ -222,7 +205,6 @@ class CommercantController extends Controller
         return view('commercant.commandes.suivi', compact('commande'));
     }
 
-    // Page notifications
     public function notifications()
     {
         $notifications = Auth::user()->notifications()->latest()->get();
@@ -230,12 +212,12 @@ class CommercantController extends Controller
         return view('commercant.notifications', compact('notifications'));
     }
 
-    // Marquer toutes comme lues
     public function marquerLues()
     {
         Auth::user()->unreadNotifications->markAsRead();
         return redirect()->back()->with('success', 'Notifications marquées comme lues.');
     }
+
     public function marquerToutesLues()
     {
         Auth::user()->unreadNotifications->markAsRead();

@@ -10,7 +10,6 @@
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
     .error { color:#ef4444; font-size:12px; margin-top:6px; }
 
-    /* Type cards */
     .type-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px; }
     .type-card { border:2px solid #E2E2E6; border-radius:14px; padding:24px; text-align:center; cursor:pointer; transition:all .2s; position:relative; }
     .type-card:hover { border-color:var(--primary); background:rgba(255,77,0,.05); }
@@ -20,7 +19,7 @@
     .type-card-title { font-weight:700; font-size:15px; margin-bottom:6px; }
     .type-card-desc { font-size:12px; color:#888899; line-height:1.5; }
 
-    /* Colis list */
+ 
     .colis-list { display:flex; flex-direction:column; gap:10px; }
     .colis-item { display:flex; align-items:center; gap:14px; padding:14px 16px; background:#F0F0F2; border:1px solid #E2E2E6; border-radius:10px; cursor:pointer; transition:border-color .2s; }
     .colis-item:hover { border-color:var(--primary); }

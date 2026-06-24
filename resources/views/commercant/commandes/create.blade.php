@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="row g-4">
-    <!-- Form -->
+   
     <div class="col-md-8">
         <div class="card">
             <div class="card-header">
@@ -95,12 +95,17 @@
                                         <select name="produits[0][variante_id]" class="form-control taille-select" id="taille-0" style="display:none;">
                                             <option value="">— Taille —</option>
                                         </select>
-                                        <input type="number" name="produits[0][quantite]" class="form-control" placeholder="Qté" value="1" min="1" onchange="updateTotal()">
-                                        <button type="button" onclick="this.closest('.produit-row').remove();" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.2);color:#fca5a5;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">✕</button>
+                                        <input type="number" name="produits[0][quantite]" class="form-control" placeholder="Qté" value="1" min="1" oninput="updateTotal()" onchange="updateTotal()">
+                                        <button type="button" onclick="this.closest('.produit-row').remove(); updateTotal();" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.2);color:#fca5a5;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">✕</button>
                                     </div>
                                     <div class="stock-info" id="stock-info-0" style="font-size:12px;color:#888899;margin-top:6px;display:none;"></div>
                                 </div>
                             </div>
+
+                            <button type="button" onclick="ajouterProduit()" style="background:rgba(255,77,0,.1);border:1px dashed var(--primary);color:var(--primary);padding:10px 20px;border-radius:10px;cursor:pointer;width:100%;font-size:13px;font-weight:600;margin-bottom:8px;">
+                                <i class="fas fa-plus"></i> Ajouter un autre produit
+                            </button>
+
                             @if($produits->count() === 0)
                             <div style="font-size:13px;color:#d97706;background:rgba(234,179,8,.1);padding:10px 14px;border-radius:8px;border:1px solid rgba(234,179,8,.2);">
                                 <i class="fas fa-exclamation-triangle"></i>
@@ -123,7 +128,7 @@
         </div>
     </div>
 
-    <!-- Live Preview -->
+    
     <div class="col-md-4">
         <div class="card" style="position:sticky;top:90px;">
             <div class="card-header">
@@ -152,7 +157,7 @@
                     </div>
                     <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border);">
                         <span style="font-size:12px;color:var(--text-muted);">Livraison</span>
-                        <span style="font-size:13px;" id="prev-livraison">— DH</span>
+                        <span style="font-size:13px;color:var(--primary);" id="prev-livraison">— DH</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;background:var(--dark3);border-radius:8px;padding:12px;">
                         <span style="font-size:14px;font-weight:600;">Total</span>
@@ -171,7 +176,6 @@
 let prixLivraison = 0;
 let produitIndex  = 1;
 
-// Blacklist chargée depuis PHP
 const blacklistNums = [
     @foreach($blacklist as $num)
         "{{ $num }}",
@@ -205,6 +209,34 @@ const produitsDisponibles = {!! json_encode($produits->map(function($p) {
     ];
 })->values()) !!};
 
+function ajouterProduit() {
+    const idx  = produitIndex++;
+    const list = document.getElementById('produits-list');
+    const div  = document.createElement('div');
+    div.className = 'produit-row';
+    div.setAttribute('style', 'background:var(--dark3);padding:14px;border-radius:10px;border:1px solid var(--border);');
+
+    const options = produitsDisponibles.map(p =>
+        `<option value="${p.id}">${p.nom} — ${p.prix} DH</option>`
+    ).join('');
+
+    div.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr 80px 36px;gap:10px;align-items:center;">
+            <select name="produits[${idx}][produit_id]" class="form-control" onchange="onProduitChange(this, ${idx})" required>
+                <option value="">— Choisir un produit —</option>
+                ${options}
+            </select>
+            <select name="produits[${idx}][variante_id]" class="form-control taille-select" id="taille-${idx}" style="display:none;">
+                <option value="">— Taille —</option>
+            </select>
+            <input type="number" name="produits[${idx}][quantite]" class="form-control" placeholder="Qté" value="1" min="1" oninput="updateTotal()" onchange="updateTotal()">
+            <button type="button" onclick="this.closest('.produit-row').remove(); updateTotal();" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.2);color:#fca5a5;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">✕</button>
+        </div>
+        <div class="stock-info" id="stock-info-${idx}" style="font-size:12px;color:#888899;margin-top:6px;display:none;"></div>
+    `;
+    list.appendChild(div);
+}
+
 function onProduitChange(sel, idx) {
     const produitId    = parseInt(sel.value);
     const produit      = produitsDisponibles.find(p => p.id === produitId);
@@ -214,11 +246,9 @@ function onProduitChange(sel, idx) {
     if (!produit) {
         if (tailleSelect) tailleSelect.style.display = 'none';
         if (stockInfo)    stockInfo.style.display    = 'none';
+        updateTotal();
         return;
     }
-
-    const montantField = document.getElementById('montantField');
-    if (montantField) { montantField.value = produit.prix; updateTotal(); }
 
     if (produit.variantes && produit.variantes.length > 0) {
         tailleSelect.innerHTML = '<option value="">— Choisir une taille —</option>';
@@ -240,6 +270,8 @@ function onProduitChange(sel, idx) {
             stockInfo.style.color   = produit.stock > 0 ? '#059669' : '#dc2626';
         }
     }
+
+    updateTotal();
 }
 
 function updateVille(sel) {
@@ -251,8 +283,24 @@ function updateVille(sel) {
 }
 
 function updateTotal() {
-    const montant = parseFloat(document.getElementById('montantField').value) || 0;
+    let totalProduits = 0;
+    document.querySelectorAll('.produit-row').forEach(function(row) {
+        const sel = row.querySelector('select[name*="produit_id"]');
+        const qte = parseInt(row.querySelector('input[name*="quantite"]').value) || 1;
+        if (sel && sel.value) {
+            const produit = produitsDisponibles.find(p => p.id === parseInt(sel.value));
+            if (produit) totalProduits += produit.prix * qte;
+        }
+    });
+
+    const montantField = document.getElementById('montantField');
+    if (totalProduits > 0) {
+        montantField.value = totalProduits.toFixed(0);
+    }
+
+    const montant = parseFloat(montantField.value) || 0;
     const total   = montant + prixLivraison;
+
     document.getElementById('prev-montant').textContent = montant > 0 ? montant + ' DH' : '— DH';
     document.getElementById('prev-total').textContent   = total > 0 ? total.toFixed(2) + ' DH' : '— DH';
 }

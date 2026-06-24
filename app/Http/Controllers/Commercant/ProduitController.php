@@ -45,7 +45,6 @@ class ProduitController extends Controller
             'description'   => $request->description,
             'prix'          => $request->prix,
             'stock'         => 0,
-            'quantite'      => 0,
             'image'         => $imagePath,
             'actif'         => true,
         ]);

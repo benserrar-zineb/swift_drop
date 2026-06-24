@@ -6,11 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Retour;
 use App\Models\Commande;
 use App\Models\Ville;
+use App\Models\User;
+use App\Notifications\RetourDemande;
 use Illuminate\Http\Request;
 
 class RetourController extends Controller
 {
-    // Formulaire demande retour
     public function create()
     {
         $villes = Ville::all();
@@ -21,7 +22,6 @@ class RetourController extends Controller
         return view('commercant.retours.create', compact('villes', 'commandes'));
     }
 
-    // Enregistrer retour
     public function store(Request $request)
     {
         $request->validate([
@@ -29,9 +29,9 @@ class RetourController extends Controller
             'note'        => 'nullable|string',
         ]);
 
-        $commande = \App\Models\Commande::findOrFail($request->commande_id);
+        $commande = Commande::findOrFail($request->commande_id);
 
-        Retour::create([
+        $retour = Retour::create([
             'code_retour'   => 'R' . strtoupper(uniqid()),
             'commercant_id' => auth()->id(),
             'commande_id'   => $request->commande_id,
@@ -44,11 +44,16 @@ class RetourController extends Controller
             'statut'        => 'en_attente',
         ]);
 
+        // Envoyer notification à l'admin
+        $admin = User::where('role', 'admin')->first();
+        if ($admin) {
+            $admin->notify(new RetourDemande($retour));
+        }
+
         return redirect()->route('commercant.retours.index')
                          ->with('success', 'Demande de retour envoyée !');
     }
 
-    // Liste des retours
     public function index()
     {
         $retours = Retour::with(['commande', 'ville'])

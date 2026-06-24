@@ -164,7 +164,7 @@
         @if(session('success'))
             <div class="alert-success"><i class="fas fa-check-circle"></i> {{ session('success') }}</div>
         @endif
-        <!-- Stats -->
+       
         <div class="stat-top">
             <div class="stat-card">
                 <div class="stat-label">Total livrées</div>
@@ -180,7 +180,7 @@
             </div>
         </div>
 
-        <!-- Table -->
+       
         <div class="table-card">
             <div class="table-header">
                 <div class="section-title">Toutes mes livraisons</div>

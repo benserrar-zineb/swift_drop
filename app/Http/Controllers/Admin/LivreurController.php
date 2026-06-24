@@ -65,21 +65,14 @@ class LivreurController extends Controller
     }
 
     public function destroy($id)
-{
-    $livreur = User::findOrFail($id);
-    
-    $nbLivreur = \App\Models\Commande::where('livreur_id', $id)->count();
-   
-    $nbCommercant = \App\Models\Commande::where('commercant_id', $id)->count();
-    
-    if ($nbLivreur > 0 || $nbCommercant > 0) {
+    {
+        $livreur = User::findOrFail($id);
+
+        \App\Models\Commande::where('livreur_id', $id)->update(['livreur_id' => null]);
+
+        $livreur->delete();
+
         return redirect()->route('admin.livreurs.index')
-            ->with('error', 'Impossible de supprimer ce livreur car il a des commandes associées.');
+            ->with('success', 'Livreur supprimé avec succès.');
     }
-    
-    $livreur->delete();
-    
-    return redirect()->route('admin.livreurs.index')
-        ->with('success', 'Livreur supprimé avec succès.');
-}
 }

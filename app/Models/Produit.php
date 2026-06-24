@@ -33,7 +33,7 @@ class Produit extends Model
         return $this->hasMany(ProduitVariante::class);
     }
 
-    // Stock total = somme des stocks de toutes les variantes
+   
     public function stockTotal()
     {
         if ($this->variantes->count() > 0) {

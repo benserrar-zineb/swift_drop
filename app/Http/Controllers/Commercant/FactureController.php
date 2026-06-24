@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Facture;
 use App\Models\Commande;
 use App\Models\Ramassage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class FactureController extends Controller
 {
@@ -49,5 +50,13 @@ class FactureController extends Controller
             ->get();
 
         return view('commercant.factures.non_factures', compact('commandes'));
+    }
+    public function pdf($id)
+    {
+        $facture = Facture::where('commercant_id', auth()->id())->findOrFail($id);
+        $commandes_livrees = $facture->commandes()->whereIn('statut', ['livree'])->get();
+
+        $pdf = Pdf::loadView('commercant.factures.pdf', compact('facture', 'commandes_livrees'));
+        return $pdf->download('facture-' . $facture->numero_facture . '.pdf');
     }
 }

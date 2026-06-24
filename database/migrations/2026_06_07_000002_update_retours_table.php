@@ -9,17 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('retours', function (Blueprint $table) {
-            // Livreur affecté pour récupérer le colis
+           
             $table->foreignId('livreur_id')->nullable()->constrained('users')->nullOnDelete();
-            
-            // Nouveau statut au_depot entre confirme et retourne
-            // On doit modifier l'enum existant
+          
             $table->enum('statut', [
                 'en_attente',
                 'confirme',
-                'en_cours',      // livreur va récupérer
-                'au_depot',      // colis arrivé au dépôt
-                'retourne',      // commerçant a récupéré
+                'en_cours',      
+                'au_depot',    
+                'retourne',      
                 'annule'
             ])->default('en_attente')->change();
         });

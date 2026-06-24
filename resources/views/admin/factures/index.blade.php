@@ -3,17 +3,6 @@
 
 @section('content')
 
-@if(session('success'))
-    <div class="alert alert-success d-flex align-items-center gap-2 mb-4">
-        <i class="fas fa-check-circle"></i> {{ session('success') }}
-    </div>
-@endif
-@if(session('error'))
-    <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
-        <i class="fas fa-exclamation-circle"></i> {{ session('error') }}
-    </div>
-@endif
-
 <div class="card mb-4">
     <div class="card-header">
         <h5><i class="fas fa-plus-circle" style="color:#FF4D00;"></i> Générer une facture</h5>
@@ -27,7 +16,7 @@
                     <select name="commercant_id" class="form-select" required>
                         <option value="">— Choisir un commerçant —</option>
                         @foreach(\App\Models\User::where('role','commercant')->get() as $c)
-                            <option value="{{ $c->id }}">{{ $c->nom }}</option>
+                            <option value="{{ $c->id }}">{{ $c->nom ?? $c->name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -62,7 +51,7 @@
                 @forelse($factures as $facture)
                     <tr>
                         <td style="font-weight:700;color:#FF4D00;">{{ $facture->numero_facture }}</td>
-                        <td style="font-weight:600;">{{ $facture->commercant->nom ?? '—' }}</td>
+                        <td style="font-weight:600;">{{ $facture->commercant->nom ?? $facture->commercant->name ?? '—' }}</td>
                         <td>
                             @php
                                 $badgeClass = match($facture->statut) {
@@ -87,8 +76,6 @@
                         <td style="font-weight:600;">{{ $facture->colis_livres }}</td>
                         <td>
                             <div style="display:flex;gap:6px;align-items:center;">
-
-                                
                                 @if($facture->statut === 'en_attente')
                                 <button onclick="openFraisModal({{ $facture->id }}, {{ $facture->frais_packaging }}, {{ $facture->frais_ramassage }}, {{ $facture->frais_divers }})"
                                     style="padding:5px 10px;font-size:12px;border-radius:8px;background:#e6f1fb;border:1px solid #a8d4f5;color:#185fa5;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:700;">
@@ -96,7 +83,6 @@
                                 </button>
                                 @endif
 
-                                
                                 @if($facture->statut === 'en_attente')
                                 <form method="POST" action="{{ route('admin.factures.payer', $facture->id) }}">
                                     @csrf @method('PUT')
@@ -106,7 +92,6 @@
                                 </form>
                                 @endif
 
-                                {
                                 <form method="POST" action="{{ route('admin.factures.destroy', $facture->id) }}"
                                       onsubmit="return confirm('Supprimer cette facture ?')">
                                     @csrf @method('DELETE')

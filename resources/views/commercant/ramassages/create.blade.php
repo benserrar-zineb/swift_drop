@@ -25,6 +25,7 @@
 <div style="max-width:700px;">
     <form method="POST" action="{{ route('commercant.ramassages.store') }}">
         @csrf
+
         <div class="form-card">
             <div class="form-card-title">
                 <i class="fa-solid fa-boxes-stacked"></i>
@@ -33,7 +34,7 @@
             @if($commandes->count() > 0)
                 <div class="colis-list">
                     @foreach($commandes as $cmd)
-                    <label class="colis-item">
+                    <label class="colis-item" onclick="remplirChamps({{ $cmd->id }})">
                         <input type="radio" name="commande_id" value="{{ $cmd->id }}" required>
                         <div style="flex:1;">
                             <div class="colis-num">{{ $cmd->numero_commande }}</div>
@@ -59,12 +60,14 @@
             </div>
             <div class="form-group" style="margin-bottom:20px;">
                 <label class="form-label">Adresse de ramassage</label>
-                <input type="text" name="adresse" class="form-control" value="{{ old('adresse') }}" placeholder="Ex: 12 Rue Hassan II, Casablanca">
+                <input type="text" name="adresse" id="champ_adresse" class="form-control"
+                    value="{{ old('adresse') }}"
+                    placeholder="Ex: 12 Rue Hassan II, Casablanca">
                 @error('adresse') <div class="error">{{ $message }}</div> @enderror
             </div>
             <div class="form-group" style="margin-bottom:20px;">
                 <label class="form-label">Ville</label>
-                <select name="ville_id" class="form-select no-select2">
+                <select name="ville_id" id="champ_ville" class="form-select no-select2">
                     <option value="">-- Choisir une ville --</option>
                     @foreach($villes as $ville)
                         <option value="{{ $ville->id }}" {{ old('ville_id') == $ville->id ? 'selected' : '' }}>
@@ -76,7 +79,9 @@
             </div>
             <div class="form-group" style="margin-bottom:20px;">
                 <label class="form-label">Date souhaitée</label>
-                <input type="date" name="date_souhaitee" class="form-control" value="{{ old('date_souhaitee') }}">
+                <input type="date" name="date_souhaitee" class="form-control"
+                    value="{{ old('date_souhaitee') }}"
+                    min="{{ date('Y-m-d') }}">
                 @error('date_souhaitee') <div class="error">{{ $message }}</div> @enderror
             </div>
             <div class="form-group" style="margin-bottom:20px;">
@@ -84,10 +89,33 @@
                 <textarea name="remarque" class="form-control" placeholder="Ex: Disponible après 10h...">{{ old('remarque') }}</textarea>
             </div>
             <div style="display:flex;gap:12px;margin-top:8px;">
-                <a href="{{ route('commercant.ramassages.index') }}" class="btn-back"><i class="fas fa-arrow-left"></i> Annuler</a>
-                <button type="submit" class="btn-orange"><i class="fa-solid fa-paper-plane"></i> Enregistrer</button>
+                <a href="{{ route('commercant.ramassages.index') }}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Annuler
+                </a>
+                <button type="submit" class="btn-orange">
+                    <i class="fa-solid fa-paper-plane"></i> Enregistrer
+                </button>
             </div>
         </div>
     </form>
 </div>
+
+<script>
+const commandesData = {
+    @foreach($commandes as $cmd)
+    {{ $cmd->id }}: {
+        adresse: "{{ addslashes($cmd->adresse_client) }}",
+        ville_id: "{{ $cmd->ville_id }}"
+    },
+    @endforeach
+};
+
+function remplirChamps(id) {
+    const cmd = commandesData[id];
+    if (!cmd) return;
+    document.getElementById('champ_adresse').value = cmd.adresse;
+    document.getElementById('champ_ville').value   = cmd.ville_id;
+}
+</script>
+
 @endsection

@@ -51,7 +51,7 @@
                     <div style="display:flex;gap:8px;">
                         <button type="button" onclick="ajouterVariante()"
                             style="background:#FF4D00;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
-                            <i class="fas fa-plus"></i> Ajouter une taille
+                            <i class="fas fa-plus"></i> Ajouter une taille et une couleur
                         </button>
                     </div>
                 </div>
@@ -94,7 +94,6 @@
 let varianteIndex = 0;
 
 function ajouterVariante() {
-    // Cacher le stock simple
     document.getElementById('stockSimple').style.display = 'none';
     document.getElementById('stockGlobal').value = 0;
     document.getElementById('variantesInfo').style.display = 'block';
@@ -118,7 +117,6 @@ function ajouterVariante() {
 
 function supprimerVariante(btn) {
     btn.closest('.variante-row').remove();
-    // Si plus de variantes, réafficher le stock simple
     if (document.querySelectorAll('.variante-row').length === 0) {
         document.getElementById('stockSimple').style.display = 'block';
         document.getElementById('variantesInfo').style.display = 'none';

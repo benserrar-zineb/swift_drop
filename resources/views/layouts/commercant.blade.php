@@ -14,7 +14,6 @@
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Barlow',sans-serif; background:var(--bg); color:var(--text); display:flex; min-height:100vh; }
 
-        /* SIDEBAR */
         .sidebar { width:260px; height:100vh; background:var(--surface); border-right:1px solid var(--border); position:fixed; top:0; left:0; display:flex; flex-direction:column; z-index:100; box-shadow:2px 0 12px rgba(0,0,0,0.05); overflow:hidden; }
         .sidebar-logo { padding:24px; border-bottom:1px solid var(--border); font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; flex-shrink:0; }
         .sidebar-nav-wrap { flex:1; overflow-y:auto; min-height:0; }
@@ -41,10 +40,10 @@
         .logout-btn { width:100%; background:var(--surface2); border:1px solid var(--border); color:var(--muted); padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Barlow',sans-serif; display:flex; align-items:center; gap:8px; transition:all .2s; }
         .logout-btn:hover { background:rgba(239,68,68,0.08); border-color:rgba(239,68,68,0.3); color:#ef4444; }
 
-        /* MAIN */
+       
         .main-content { margin-left:260px; flex:1; min-height:100vh; }
 
-        /* RESPONSIVE */
+        
         .hamburger { display:none; background:none; border:none; cursor:pointer; padding:8px; color:var(--text); font-size:20px; }
         .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:99; }
         @media (max-width: 768px) {
@@ -64,13 +63,13 @@
         .notif-count { position:absolute; top:-6px; right:-6px; background:var(--red); color:#fff; border-radius:50%; width:18px; height:18px; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid #fff; }
         .page-content { padding:32px; }
 
-        /* CARDS */
+        
         .card { border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:none; }
         .card-header { background:var(--surface); border-bottom:1px solid var(--border); padding:20px 24px; border-radius:16px 16px 0 0; }
         .card-header h5 { font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:900; color:var(--text); margin:0; }
         .card-body { padding:24px; }
 
-        /* STAT CARDS */
+        
         .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px 22px; display:flex; align-items:center; gap:16px; transition:border-color .2s; }
         .stat-card:hover { border-color:var(--orange); }
         .stat-icon { width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
@@ -83,7 +82,7 @@
         .stat-num { font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; line-height:1; color:var(--text); }
         .stat-label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
 
-        /* BADGES */
+       
         .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700; }
         .badge::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; }
         .badge-attente   { background:rgba(234,179,8,.15);  color:var(--yellow); }
@@ -96,7 +95,7 @@
         .badge-retournee { background:rgba(107,114,128,.15);color:#6b7280; }
         .badge-ramassee  { background:rgba(59,130,246,.15); color:var(--blue); }
 
-        /* BUTTONS */
+       
         .btn-primary { background:var(--orange); border-color:var(--orange); font-weight:700; font-family:'Barlow',sans-serif; }
         .btn-primary:hover { background:var(--orange2); border-color:var(--orange2); }
         .btn-secondary { background:var(--surface2); border-color:var(--border); color:var(--text); font-weight:600; font-family:'Barlow',sans-serif; }
@@ -105,12 +104,11 @@
         .btn-view   { background:rgba(34,197,94,.15);  color:var(--green);  border:1px solid rgba(34,197,94,.3); }
         .btn-icon   { width:32px; height:32px; padding:0; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; }
 
-        /* FORMS */
+        
         .form-control, .form-select { background:var(--surface2); border:1px solid var(--border); color:var(--text); font-family:'Barlow',sans-serif; }
         .form-control:focus, .form-select:focus { border-color:var(--orange); background:var(--surface); box-shadow:0 0 0 3px rgba(240,78,26,0.08); }
         .form-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
 
-        /* TABLES */
         .table-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
         .table-header { padding:20px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
         .table-title { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:900; }
@@ -119,23 +117,23 @@
         .table tbody tr:hover td { background:var(--surface2); }
         .table tbody tr:last-child td { border-bottom:none; }
 
-        /* ALERTS */
+        
         .alert-success { background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.25); color:#059669; }
         .alert-danger  { background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.25); color:#dc2626; }
 
-        /* FILTER BAR */
+       
         .filter-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
         .search-wrap { position:relative; }
         .search-wrap i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); }
         .search-wrap input { padding-left:40px; background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:14px; font-family:'Barlow',sans-serif; height:40px; }
 
-        /* EMPTY STATE */
+        
         .empty-state { text-align:center; padding:60px 20px; }
         .empty-icon { font-size:48px; margin-bottom:16px; opacity:.3; }
         .empty-text { color:var(--muted); font-size:15px; margin-bottom:20px; }
 
         #toast-container { position:fixed; top:24px; right:24px; z-index:99999; }
-        /* RESPONSIVE GLOBAL */
+        
         @media (max-width: 991px) {
             .col-md-3 { flex: 0 0 50%; max-width: 50%; }
             .col-md-4, .col-md-8 { flex: 0 0 100%; max-width: 100%; }

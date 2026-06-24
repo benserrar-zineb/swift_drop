@@ -63,7 +63,7 @@
     }
     .nav-cta:hover { background: var(--orange-light) !important; color: #fff !important; }
 
-    /* ── HERO ── */
+    
     .hero {
       min-height: 100vh;
       display: flex; align-items: center; justify-content: center;
@@ -439,7 +439,7 @@
         </tr>
       </thead>
       <tbody id="tarifsBody">
-        <tr><td>Casablanca</td><td><span class="badge-region">Centre</span></td><td class="price">25 DH</td><td>24h</td></tr>
+        <tr><td>Casablanca</td><td><span class="badge-region">Centre</span></td><td class="price">20 DH</td><td>24h</td></tr>
         <tr><td>Rabat</td><td><span class="badge-region">Centre</span></td><td class="price">30 DH</td><td>24h</td></tr>
         <tr><td>Fès</td><td><span class="badge-region">Nord</span></td><td class="price">35 DH</td><td>24–48h</td></tr>
         <tr><td>Marrakech</td><td><span class="badge-region">Sud</span></td><td class="price">35 DH</td><td>24–48h</td></tr>
@@ -448,17 +448,17 @@
         <tr><td>Meknès</td><td><span class="badge-region">Nord</span></td><td class="price">35 DH</td><td>24–48h</td></tr>
         <tr><td>Oujda</td><td><span class="badge-region">Est</span></td><td class="price">40 DH</td><td>48h</td></tr>
         <tr><td>Kenitra</td><td><span class="badge-region">Centre</span></td><td class="price">30 DH</td><td>24h</td></tr>
-        <tr><td>Tétouan</td><td><span class="badge-region">Nord</span></td><td class="price">38 DH</td><td>48h</td></tr>
-        <tr><td>Safi</td><td><span class="badge-region">Centre</span></td><td class="price">38 DH</td><td>48h</td></tr>
-        <tr><td>El Jadida</td><td><span class="badge-region">Centre</span></td><td class="price">33 DH</td><td>24–48h</td></tr>
-        <tr><td>Beni Mellal</td><td><span class="badge-region">Centre</span></td><td class="price">38 DH</td><td>48h</td></tr>
-        <tr><td>Nador</td><td><span class="badge-region">Est</span></td><td class="price">42 DH</td><td>48–72h</td></tr>
-        <tr><td>Settat</td><td><span class="badge-region">Centre</span></td><td class="price">32 DH</td><td>24–48h</td></tr>
-        <tr><td>Khouribga</td><td><span class="badge-region">Centre</span></td><td class="price">34 DH</td><td>48h</td></tr>
+        <tr><td>Tétouan</td><td><span class="badge-region">Nord</span></td><td class="price">35 DH</td><td>48h</td></tr>
+        <tr><td>Safi</td><td><span class="badge-region">Centre</span></td><td class="price">35 DH</td><td>48h</td></tr>
+        <tr><td>El Jadida</td><td><span class="badge-region">Centre</span></td><td class="price">45DH</td><td>24–48h</td></tr>
+        <tr><td>Beni Mellal</td><td><span class="badge-region">Centre</span></td><td class="price">35 DH</td><td>48h</td></tr>
+        <tr><td>Nador</td><td><span class="badge-region">Est</span></td><td class="price">45 DH</td><td>48–72h</td></tr>
+        <tr><td>Settat</td><td><span class="badge-region">Centre</span></td><td class="price">30 DH</td><td>24–48h</td></tr>
+        <tr><td>Khouribga</td><td><span class="badge-region">Centre</span></td><td class="price">45 DH</td><td>48h</td></tr>
         <tr><td>Mohammedia</td><td><span class="badge-region">Centre</span></td><td class="price">27 DH</td><td>24h</td></tr>
         <tr><td>Laâyoune</td><td><span class="badge-region">Sud</span></td><td class="price">50 DH</td><td>72h</td></tr>
-        <tr><td>Dakhla</td><td><span class="badge-region">Sud</span></td><td class="price">55 DH</td><td>72h+</td></tr>
-        <tr><td>Guelmim</td><td><span class="badge-region">Sud</span></td><td class="price">48 DH</td><td>72h</td></tr>
+        <tr><td>Dakhla</td><td><span class="badge-region">Sud</span></td><td class="price">50 DH</td><td>72h+</td></tr>
+        <tr><td>Guelmim</td><td><span class="badge-region">Sud</span></td><td class="price">45 DH</td><td>72h</td></tr>
       </tbody>
     </table>
   </div>

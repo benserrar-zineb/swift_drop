@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('produits', function (Blueprint $table) {
             $table->id();
             $table->foreignId('commercant_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('commande_id')->nullable()->constrained('commandes')->nullOnDelete();
             $table->string('nom');
             $table->text('description')->nullable();
             $table->string('image')->nullable();

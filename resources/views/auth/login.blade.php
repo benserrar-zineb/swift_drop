@@ -444,7 +444,7 @@
                 <div class="form-title">Bon retour 👋</div>
                 <div class="form-subtitle">Connectez-vous à votre espace</div>
 
-                <form method="POST" action="/login">
+                <form method="POST" action="/login" autocomplete="off">
                     @csrf
                     <div class="form-group">
                         <label class="form-label">Adresse email</label>
@@ -452,7 +452,9 @@
                             <span class="input-icon">✉</span>
                             <input type="email" name="email"
                                    value="{{ old('email') }}"
-                                   placeholder="vous@exemple.com" required>
+                                   placeholder="vous@exemple.com"
+                                   autocomplete="off"
+                                   required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -460,7 +462,9 @@
                         <div class="input-wrap">
                             <span class="input-icon">🔒</span>
                             <input type="password" name="password"
-                                   id="pwd" placeholder="••••••••" required>
+                                   id="pwd" placeholder="••••••••"
+                                   autocomplete="new-password"
+                                   required>
                             <button type="button" class="toggle-password"
                                     onclick="togglePwd('pwd')">👁</button>
                         </div>
@@ -484,7 +488,7 @@
                 <div class="form-title">Créer un compte 🚀</div>
                 <div class="form-subtitle">Rejoignez la plateforme SwiftDrop</div>
 
-                <form method="POST" action="/register">
+                <form method="POST" action="/register" autocomplete="off">
                     @csrf
                     <div class="form-group">
                         <label class="form-label">Nom complet</label>
@@ -492,7 +496,9 @@
                             <span class="input-icon">👤</span>
                             <input type="text" name="name"
                                    value="{{ old('name') }}"
-                                   placeholder="Votre nom complet" required>
+                                   placeholder="Votre nom complet"
+                                   autocomplete="off"
+                                   required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -501,7 +507,9 @@
                             <span class="input-icon">✉</span>
                             <input type="email" name="email"
                                    value="{{ old('email') }}"
-                                   placeholder="vous@exemple.com" required>
+                                   placeholder="vous@exemple.com"
+                                   autocomplete="off"
+                                   required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -510,7 +518,9 @@
                             <span class="input-icon">📱</span>
                             <input type="text" name="telephone"
                                    value="{{ old('telephone') }}"
-                                   placeholder="06XXXXXXXX" required>
+                                   placeholder="06XXXXXXXX"
+                                   autocomplete="off"
+                                   required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -518,7 +528,9 @@
                         <div class="input-wrap">
                             <span class="input-icon">🔒</span>
                             <input type="password" name="password"
-                                   id="pwd2" placeholder="••••••••" required>
+                                   id="pwd2" placeholder="••••••••"
+                                   autocomplete="new-password"
+                                   required>
                             <button type="button" class="toggle-password"
                                     onclick="togglePwd('pwd2')">👁</button>
                         </div>
@@ -528,7 +540,9 @@
                         <div class="input-wrap">
                             <span class="input-icon">🔒</span>
                             <input type="password" name="password_confirmation"
-                                   id="pwd3" placeholder="••••••••" required>
+                                   id="pwd3" placeholder="••••••••"
+                                   autocomplete="new-password"
+                                   required>
                             <button type="button" class="toggle-password"
                                     onclick="togglePwd('pwd3')">👁</button>
                         </div>

@@ -53,7 +53,7 @@
                     <label style="font-size:12px;font-weight:700;color:#888899;text-transform:uppercase;letter-spacing:1px;">Tailles & Stock</label>
                     <button type="button" onclick="ajouterVariante()"
                         style="background:#FF4D00;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
-                        <i class="fas fa-plus"></i> Ajouter une taille
+                        <i class="fas fa-plus"></i> Ajouter une taille et une couleur
                     </button>
                 </div>
 

@@ -53,8 +53,17 @@ class CommandeController extends Controller
     public function supprimer($id)
     {
         $commande = Commande::findOrFail($id);
-        $commande->produits()->delete();
+
+        if (in_array($commande->statut, ['livree', 'facturee'])) {
+            return redirect()->route('admin.commandes.index')
+                ->with('error', 'Impossible de supprimer une commande livrée ou facturée.');
+        }
+
+        \App\Models\Produit::where('commande_id', $commande->id)->update(['commande_id' => null]);
+        \App\Models\Ramassage::where('commande_id', $commande->id)->delete();
+
         $commande->delete();
+
         return redirect()->route('admin.commandes.index')
             ->with('success', 'Commande supprimée avec succès !');
     }

@@ -80,19 +80,19 @@
         .topbar-title { font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:900; }
         .content { padding:32px; }
 
-        /* Hero gains */
+       
         .gains-hero { background:linear-gradient(135deg, rgba(240,78,26,.15), rgba(168,85,247,.1)); border:1px solid rgba(240,78,26,.3); border-radius:20px; padding:40px; text-align:center; margin-bottom:28px; }
         .gains-hero-label { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
         .gains-hero-value { font-family:'Barlow Condensed',sans-serif; font-size:72px; font-weight:900; color:var(--orange); line-height:1; }
         .gains-hero-sub { font-size:14px; color:var(--muted); margin-top:8px; }
 
-        /* Stats grid */
+        
         .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
         .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; }
         .stat-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
         .stat-value { font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; }
 
-        /* Table */
+        
         .table-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
         .table-header { padding:20px 24px; border-bottom:1px solid var(--border); }
         .section-title { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:900; }

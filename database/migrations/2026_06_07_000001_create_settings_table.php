@@ -16,7 +16,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Insérer les valeurs par défaut du dépôt
         DB::table('settings')->insert([
             ['key' => 'depot_nom',       'value' => 'Dépôt Principal SwiftDrop', 'created_at' => now(), 'updated_at' => now()],
             ['key' => 'depot_adresse',   'value' => '',                           'created_at' => now(), 'updated_at' => now()],

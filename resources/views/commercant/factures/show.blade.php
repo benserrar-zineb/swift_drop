@@ -3,35 +3,19 @@
 
 @section('content')
 
-<style>
-@media print {
-    /* Cacher tout */
-    body * { visibility: hidden; }
-    /* Afficher seulement la facture */
-    #facture-print, #facture-print * { visibility: visible; }
-    #facture-print {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%;
-        padding: 30px;
-        background: #fff;
-    }
-}
-</style>
-
 {{-- Bouton retour + télécharger --}}
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;" class="no-print">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
     <a href="{{ route('commercant.factures.index') }}"
         style="background:#F0F0F2;border:1px solid #E2E2E6;color:#1A1A2E;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
         <i class="fas fa-arrow-left"></i> Retour
     </a>
-    <button onclick="window.print()"
-        style="background:#FF4D00;border:none;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:'Barlow',sans-serif;">
+    <a href="{{ route('commercant.factures.pdf', $facture->id) }}"
+        style="background:#FF4D00;border:none;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:'Barlow',sans-serif;text-decoration:none;">
         <i class="fas fa-file-pdf"></i> Télécharger PDF
-    </button>
+    </a>
 </div>
 
-{{-- CONTENU DE LA FACTURE (seule cette partie s'imprime) --}}
+{{-- CONTENU DE LA FACTURE --}}
 <div id="facture-print" style="max-width:740px;background:#fff;border:1px solid #E2E2E6;border-radius:16px;overflow:hidden;">
 
     @php

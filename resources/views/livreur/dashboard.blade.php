@@ -12,7 +12,7 @@
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Barlow',sans-serif; background:var(--bg); color:var(--text); display:flex; min-height:100vh; }
 
-        /* SIDEBAR */
+       
         .sidebar { width:260px; height:100vh; background:var(--surface); border-right:1px solid var(--border); position:fixed; top:0; left:0; display:flex; flex-direction:column; overflow:hidden; }
         .sidebar-logo { padding:24px; border-bottom:1px solid var(--border); font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; flex-shrink:0; }
         .sidebar-logo b { color:var(--orange); }
@@ -32,14 +32,14 @@
         .logout-btn { width:100%; background:var(--surface2); border:1px solid var(--border); color:var(--muted); padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all .2s; }
         .logout-btn:hover { background:rgba(239,68,68,0.08); border-color:rgba(239,68,68,0.3); color:#ef4444; }
 
-        /* MAIN */
+       
         .main { margin-left:260px; flex:1; }
         .topbar { height:64px; background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 32px; }
         .topbar-title { font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:900; }
         .topbar-date { font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; }
         .content { padding:32px; }
 
-        /* STATS */
+        
         .stats-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:28px; }
         .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px 22px; display:flex; align-items:center; gap:16px; transition:border-color .2s; }
         .stat-card:hover { border-color:var(--orange); }
@@ -52,15 +52,14 @@
         .stat-label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
         .stat-value { font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; line-height:1; }
 
-        /* GRID */
         .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
 
-        /* CHART */
+       
         .chart-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; }
         .card-title { font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:900; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
         .card-title i { color:var(--orange); }
 
-        /* TABLE */
+        
         .table-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
         .table-header { padding:20px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
         .section-title { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:900; }
@@ -82,7 +81,7 @@
         .btn-voir { background:var(--surface2); border:1px solid var(--border); color:var(--muted); padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:all .2s; }
         .btn-voir:hover { color:var(--text); border-color:var(--orange); }
 
-        /* NOTIFICATIONS */
+       
         .notif-btn { position:relative; background:var(--surface2); border:1px solid var(--border); color:var(--muted); width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; transition:all .2s; }
         .notif-btn:hover { color:var(--orange); border-color:var(--orange); }
         .notif-dot { position:absolute; top:-6px; right:-6px; background:var(--red); color:#fff; font-size:10px; font-weight:700; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
@@ -98,7 +97,7 @@
         .btn-lue:hover { color:var(--orange); border-color:var(--orange); }
         .notif-empty { padding:24px; text-align:center; color:var(--muted); font-size:13px; }
 
-        /* Perf bars */
+      
         .perf-item { margin-bottom:16px; }
         .perf-label { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
         .perf-bar { height:8px; background:var(--surface2); border-radius:20px; overflow:hidden; }
@@ -217,7 +216,7 @@
             </div>
         </div>
 
-        <!-- Chart + Performance -->
+        
         <div class="grid-2">
             <div class="chart-card">
                 <div class="card-title"><i class="fas fa-chart-pie"></i> Répartition des commandes</div>
@@ -269,7 +268,7 @@
             </div>
         </div>
 
-        <!-- Dernières commandes -->
+       
         <div class="table-card">
             <div class="table-header">
                 <div class="section-title">Mes dernières commandes</div>

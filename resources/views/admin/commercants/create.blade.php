@@ -60,15 +60,29 @@
                             <small class="text-muted">(laisser vide pour ne pas changer)</small>
                         @endif
                     </label>
-                    <input type="password" name="password" class="form-control"
-                        placeholder="Minimum 6 caractères"
-                        {{ isset($commercant) ? '' : 'required' }}>
+                    <div style="position:relative;">
+                        <input type="password" id="password" name="password" class="form-control"
+                            placeholder="Minimum 6 caractères"
+                            style="padding-right:40px;"
+                            {{ isset($commercant) ? '' : 'required' }}>
+                        <span onclick="togglePassword('password', this)"
+                              style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:#888899;">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label fw-600">Confirmer le mot de passe</label>
-                    <input type="password" name="password_confirmation" class="form-control"
-                        placeholder="Répéter le mot de passe"
-                        {{ isset($commercant) ? '' : 'required' }}>
+                    <div style="position:relative;">
+                        <input type="password" id="password_confirmation" name="password_confirmation" class="form-control"
+                            placeholder="Répéter le mot de passe"
+                            style="padding-right:40px;"
+                            {{ isset($commercant) ? '' : 'required' }}>
+                        <span onclick="togglePassword('password_confirmation', this)"
+                              style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:#888899;">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
                 </div>
             </div>
             <div class="mt-4 d-flex gap-2">
@@ -83,5 +97,21 @@
         </form>
     </div>
 </div>
+
+<script>
+function togglePassword(fieldId, icon) {
+    const input = document.getElementById(fieldId);
+    const i = icon.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        i.classList.remove('fa-eye');
+        i.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        i.classList.remove('fa-eye-slash');
+        i.classList.add('fa-eye');
+    }
+}
+</script>
 
 @endsection

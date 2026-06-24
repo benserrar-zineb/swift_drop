@@ -17,6 +17,7 @@ class RamassageController extends Controller
         $villes = Ville::all();
         $commandes = Commande::where('commercant_id', auth()->id())
             ->whereIn('statut', ['en_attente', 'confirmee'])
+            ->with('ville')
             ->get();
         return view('commercant.ramassages.create', compact('villes', 'commandes'));
     }
@@ -24,14 +25,13 @@ class RamassageController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'commande_id'   => 'required|exists:commandes,id',
-            'adresse'       => 'required|string',
-            'ville_id'      => 'required|exists:villes,id',
-            'date_souhaitee'=> 'required|date',
-            'remarque'      => 'nullable|string',
+            'commande_id'    => 'required|exists:commandes,id',
+            'adresse'        => 'required|string',
+            'ville_id'       => 'required|exists:villes,id',
+            'date_souhaitee' => 'required|date|after_or_equal:today',
+            'remarque'       => 'nullable|string',
         ]);
 
-       
         $ramassage = Ramassage::create([
             'commercant_id'  => auth()->id(),
             'commande_id'    => $request->commande_id,
@@ -42,17 +42,14 @@ class RamassageController extends Controller
             'statut'         => 'en_attente',
         ]);
 
-        
         Commande::where('id', $request->commande_id)
             ->update(['statut' => 'ramassee']);
 
-        
         $admins = User::where('role', 'admin')->get();
         foreach ($admins as $admin) {
             $admin->notify(new RamassageDemande($ramassage->load(['ville', 'commercant'])));
         }
 
-       
         $livreurs = User::where('role', 'livreur')->get();
         foreach ($livreurs as $livreur) {
             $livreur->notify(new RamassageDemande($ramassage->load(['ville', 'commercant'])));
@@ -62,7 +59,6 @@ class RamassageController extends Controller
                          ->with('success', 'Demande de ramassage envoyée ! Les livreurs ont été notifiés.');
     }
 
-    
     public function index()
     {
         $ramassages = Ramassage::with(['ville', 'livreur', 'commande'])

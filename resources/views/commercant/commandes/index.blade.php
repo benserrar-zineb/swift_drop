@@ -189,7 +189,7 @@
             <div class="d-flex gap-2 justify-content-center">
                 <button class="btn btn-secondary" data-bs-dismiss="modal">Non, garder</button>
                 <form method="POST" action="{{ route('commercant.commandes.supprimer', $commande->id) }}">
-                    @csrf @method('DELETE')
+                    @csrf
                     <button type="submit" class="btn btn-danger">
                         <i class="fas fa-trash"></i> Oui, supprimer
                     </button>
@@ -209,7 +209,7 @@
         <div class="row g-3 mb-4">
             <div class="col-md-6">
                 <div style="border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
-                    <div class="mb-2" style="font-size:14px;"><span style="color:#cc0000;font-weight:700;">Client : </span><span id="info-commercant"></span></div>
+                    <div class="mb-2" style="font-size:14px;"><span style="color:#cc0000;font-weight:700;">Commerçant : </span><span id="info-commercant"></span></div>
                     <div style="font-size:14px;"><span style="color:#cc0000;font-weight:700;">Téléphone : </span><span id="info-tel-commercant"></span></div>
                 </div>
             </div>
@@ -230,7 +230,7 @@
                 <tr style="background:#f9f9f9;">
                     <th style="color:#cc0000;">Photo</th>
                     <th style="color:#cc0000;">Nom du produit</th>
-                    <th style="color:#cc0000;">Quantité</th>
+                    <th style="color:#cc0000;">Prix</th>
                 </tr>
             </thead>
             <tbody id="info-produits-list"></tbody>
@@ -242,18 +242,22 @@
 const commandesData = {
     @foreach($commandes as $commande)
     {{ $commande->id }}: {
-        numero: "{{ $commande->numero_commande }}",
-        client: "{{ $commande->nom_client }}",
+        numero: "{{ addslashes($commande->numero_commande) }}",
+        client: "{{ addslashes($commande->nom_client) }}",
         tel: "{{ $commande->telephone_client }}",
-        ville: "{{ $commande->ville->nom ?? '-' }}",
-        adresse: "{{ $commande->adresse_client }}",
-        remarque: "{{ $commande->remarque ?? '-' }}",
+        ville: "{{ addslashes($commande->ville->nom ?? '-') }}",
+        adresse: "{{ addslashes($commande->adresse_client) }}",
+        remarque: "{{ addslashes($commande->remarque ?? '-') }}",
         montant: "{{ $commande->total }} DH",
-        commercant: "{{ auth()->user()->nom ?? auth()->user()->name }}",
+        commercant: "{{ addslashes(auth()->user()->nom ?? auth()->user()->name) }}",
         tel_commercant: "{{ auth()->user()->telephone ?? '-' }}",
         produits: [
             @foreach($commande->produits as $produit)
-            { nom: "{{ $produit->nom }}", quantite: {{ $produit->quantite }}, image: "{{ $produit->image ? asset('storage/' . $produit->image) : '' }}" },
+            {
+                nom: "{{ addslashes($produit->nom) }}",
+                prix: "{{ $produit->prix }} DH",
+                image: "{{ $produit->image ? asset('storage/' . $produit->image) : '' }}"
+            },
             @endforeach
         ]
     },
@@ -312,15 +316,16 @@ function resetFilters() {
 function openInfo(id) {
     const cmd = commandesData[id];
     if (!cmd) return;
-    document.getElementById('info-numero').textContent        = cmd.numero;
-    document.getElementById('info-client').textContent        = cmd.client;
-    document.getElementById('info-tel').textContent           = cmd.tel;
-    document.getElementById('info-ville').textContent         = cmd.ville;
-    document.getElementById('info-adresse').textContent       = cmd.adresse;
-    document.getElementById('info-remarque').textContent      = cmd.remarque;
-    document.getElementById('info-montant').textContent       = cmd.montant;
-    document.getElementById('info-commercant').textContent    = cmd.commercant;
-    document.getElementById('info-tel-commercant').textContent= cmd.tel_commercant;
+    document.getElementById('info-numero').textContent         = cmd.numero;
+    document.getElementById('info-client').textContent         = cmd.client;
+    document.getElementById('info-tel').textContent            = cmd.tel;
+    document.getElementById('info-ville').textContent          = cmd.ville;
+    document.getElementById('info-adresse').textContent        = cmd.adresse;
+    document.getElementById('info-remarque').textContent       = cmd.remarque;
+    document.getElementById('info-montant').textContent        = cmd.montant;
+    document.getElementById('info-commercant').textContent     = cmd.commercant;
+    document.getElementById('info-tel-commercant').textContent = cmd.tel_commercant;
+
     const tbody = document.getElementById('info-produits-list');
     tbody.innerHTML = '';
     if (cmd.produits.length === 0) {
@@ -331,7 +336,7 @@ function openInfo(id) {
             tr.innerHTML = `
                 <td>${p.image ? `<img src="${p.image}" style="width:80px;height:80px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;">` : '<div style="width:80px;height:80px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:28px;">📦</div>'}</td>
                 <td style="font-weight:500;">${p.nom}</td>
-                <td>${p.quantite}</td>
+                <td style="color:var(--primary);font-weight:600;">${p.prix}</td>
             `;
             tbody.appendChild(tr);
         });

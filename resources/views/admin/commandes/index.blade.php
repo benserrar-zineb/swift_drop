@@ -72,11 +72,13 @@
                                 <a href="{{ route('admin.commandes.show', $cmd->id) }}" class="btn btn-view btn-icon btn-sm">
                                     <i class="fas fa-eye"></i>
                                 </a>
+                                @if(!in_array($cmd->statut, ['livree', 'facturee']))
                                 <button type="button" class="btn btn-delete btn-icon btn-sm"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modal-supprimer-{{ $cmd->id }}">
                                     <i class="fas fa-trash"></i>
                                 </button>
+                                @endif
                             </div>
                         </td>
                     </tr>
@@ -93,8 +95,8 @@
     </div>
 </div>
 
-{{-- MODALS SUPPRESSION --}}
 @foreach($commandes as $cmd)
+@if(!in_array($cmd->statut, ['livree', 'facturee']))
 <div class="modal fade" id="modal-supprimer-{{ $cmd->id }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center p-4">
@@ -108,7 +110,7 @@
             <div class="d-flex gap-2 justify-content-center">
                 <button class="btn btn-secondary" data-bs-dismiss="modal">Non, garder</button>
                 <form method="POST" action="{{ route('admin.commandes.supprimer', $cmd->id) }}">
-                    @csrf @method('DELETE')
+                    @csrf
                     <button type="submit" class="btn btn-danger">
                         <i class="fas fa-trash"></i> Oui, supprimer
                     </button>
@@ -117,6 +119,7 @@
         </div>
     </div>
 </div>
+@endif
 @endforeach
 
 @endsection
